@@ -4,12 +4,11 @@ Aplikasi web sederhana untuk menampilkan data saham harian dari Alpha Vantage AP
 
 ## Fitur
 
-- 📊 Menampilkan data saham harian (Open, High, Low, Close, Volume)
-- 💱 Konversi dari USD ke IDR
-- 🎨 Desain modern dengan Tailwind CSS
-- 📱 Responsive design
-- ⚡ Data real-time dari Alpha Vantage API
-- 🔢 Menampilkan 10 data terakhir
+- Tampil data saham harian (Open, High, Low, Close, Volume)
+- Konversi dari USD ke IDR
+- Desain dengan Tailwind CSS
+- Data real-time dari Alpha Vantage API
+- Menampilkan 10 data terakhir
 
 ## Teknologi yang Digunakan
 
@@ -17,20 +16,6 @@ Aplikasi web sederhana untuk menampilkan data saham harian dari Alpha Vantage AP
 - **JavaScript** - Logika aplikasi dan fetch API
 - **Tailwind CSS** - Styling dan design system
 - **Alpha Vantage API** - Meta data saham
-
-## Cara Menggunakan
-
-1. **Download/Clone file `saham.html`**
-   
-2. **Buka file di browser**
-   - Double-click file `saham.html`, atau
-   - Klik kanan → Open with → pilih browser (Chrome, Firefox, Edge, dll)
-
-3. **Data akan dimuat**
-   - Tabel pertama menampilkan harga dalam USD
-   - Tabel kedua menampilkan konversi dalam IDR
-
-## Struktur Data
 
 ### Data yang Ditampilkan
 
@@ -41,7 +26,7 @@ Aplikasi web sederhana untuk menampilkan data saham harian dari Alpha Vantage AP
 - **Close**: Harga penutupan
 - **Volume**: Volume transaksi
 
-### Mata Uang yang Didukung
+### Mata Uang
 
 Aplikasi saat ini mendukung konversi untuk:
 - IDR (Rupiah Indonesia)
