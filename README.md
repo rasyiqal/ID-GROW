@@ -82,3 +82,6 @@ const response = await fetch("https://www.alphavantage.co/query?function=TIME_SE
 
 **Solusi:**
 - Gunakan Koneksi Berbeda
+
+**Cara Running Code**
+- Gunakan live server pada VS Code
