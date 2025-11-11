@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Table</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-6xl">
+        <div class="bg-white rounded-lg  p-6 mb-2">
+            <p class="text-gray-600 text-sm mb-2">
+                <span class="font-semibold">Assumed Currency:</span> USD <br>
+                <span class="font-semibold">Converted Currency:</span> IDR
+            </p>
+            <div id="company" class="mt-4"></div>
+        </div>
+
+        <div class="bg-white rounded-lg  overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-800">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Open (USD)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">High (USD)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Low (USD)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Close (USD)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Volume</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-tabel" class="bg-white divide-y divide-gray-200"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- tabel IDR-->
+        <div class="mt-6">
+            <div class="p-4">
+                <h3 class="text-xl font-bold text-gray-800">Data Conversion <span class="text-gray-800"> (IDR)</span></h3>
+            </div>
+            <div class="mt-4">
+                <table class="min-w-full">
+                    <thead class="bg-gray-800">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Open (IDR)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">High (IDR)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Low (IDR)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Close (IDR)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Volume</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-tabel-idr" class="bg-white divide-y divide-gray-200"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        const dataConversion = [
+            { "country": "United States", "id": "USD", "exchange_rate_per_usd": 1.00 },
+            { "country": "Indonesia", "id": "IDR", "exchange_rate_per_usd": 15000.00 },
+            { "country": "United Arab Emirates", "id": "AED", "exchange_rate_per_usd": 3.67 },
+            { "country": "Saudi Arabia", "id": "SAR", "exchange_rate_per_usd": 3.75 },
+            { "country": "Egypt", "id": "EGP", "exchange_rate_per_usd": 30.90 },
+            { "country": "Eurozone", "id": "EUR", "exchange_rate_per_usd": 0.92 },
+            { "country": "Japan", "id": "JPY", "exchange_rate_per_usd": 140.00 },
+            { "country": "China", "id": "CNY", "exchange_rate_per_usd": 7.20 },
+            { "country": "United Kingdom", "id": "GBP", "exchange_rate_per_usd": 0.79 },
+            { "country": "India", "id": "INR", "exchange_rate_per_usd": 82.00 }
+        ]
+
+        const dataCompany = [
+            { "company_name": "Apple Inc.", "ticker_symbol": "AAPL" },
+            { "company_name": "Microsoft Corporation", "ticker_symbol": "MSFT" },
+            { "company_name": "Amazon.com Inc.", "ticker_symbol": "AMZN" },
+            { "company_name": "Alphabet Inc. (Google)", "ticker_symbol": "GOOGL" },
+            { "company_name": "Meta Platforms Inc. (Facebook)", "ticker_symbol": "META" },
+            { "company_name": "NVIDIA Corporation", "ticker_symbol": "NVDA" },
+            { "company_name": "Tesla Inc.", "ticker_symbol": "TSLA" },
+            { "company_name": "Berkshire Hathaway Inc.", "ticker_symbol": "BRK.B" },
+            { "company_name": "Visa Inc.", "ticker_symbol": "V" },
+            { "company_name": "Netflix Inc.", "ticker_symbol": "NFLX" }
+        ];
+
+        async function getData() {
+            try {
+                const response = await fetch("https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=MSFT&apikey=78JPHB4JGJN3HW5U");
+                const data = await response.json();
+
+                const USDuang = dataConversion.find(item => item.id === 'USD');
+                const IDRuang = dataConversion.find(item => item.id === 'IDR');
+                const company = dataCompany.find(item => item.ticker_symbol === 'MSFT');
+                const tbody = document.getElementById('data-tabel');
+                const tbodyIDR = document.getElementById('data-tabel-idr');
+                const companyDiv = document.getElementById('company');
+
+                // ini company 
+                companyDiv.innerHTML = `<p class="text-xl font-bold text-gray-800">${company.company_name} <span class="text-gray-800">(${company.ticker_symbol})</span></p>`;
+                const timeSeries = data['Time Series (Daily)'];
+
+                // limit to 10
+                let count = 0;
+                for (const [date, values] of Object.entries(timeSeries)) {
+                    if (count >= 10) break;
+                    
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-gray-50 transition-colors';
+                    
+                    const open = parseFloat(values['1. open']);
+                    const high = parseFloat(values['2. high']);
+                    const low = parseFloat(values['3. low']);
+                    const close = parseFloat(values['4. close']);
+                    const volume = values['5. volume'];
+
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${date}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${open.toFixed(2)}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${high.toFixed(2)}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${low.toFixed(2)}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${close.toFixed(2)}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${parseInt(volume).toLocaleString()}</td>
+                    `;
+                    
+                    tbody.appendChild(row);
+
+                    // konfersi IDR
+                    if (tbodyIDR && IDRuang) {
+                        const idrRow = document.createElement('tr');
+                        idrRow.className = 'hover:bg-gray-50 transition-colors';
+
+                        const rate = Number(IDRuang.exchange_rate_per_usd);
+                        const openIDR = open * rate;
+                        const highIDR = high * rate;
+                        const lowIDR = low * rate;
+                        const closeIDR = close * rate;
+
+                        idrRow.innerHTML = `
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${date}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${openIDR.toLocaleString('id-ID', {style: 'currency', currency: 'IDR', maximumFractionDigits: 0})}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${highIDR.toLocaleString('id-ID', {style: 'currency', currency: 'IDR', maximumFractionDigits: 0})}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${lowIDR.toLocaleString('id-ID', {style: 'currency', currency: 'IDR', maximumFractionDigits: 0})}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${closeIDR.toLocaleString('id-ID', {style: 'currency', currency: 'IDR', maximumFractionDigits: 0})}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${parseInt(volume).toLocaleString()}</td>
+                        `;
+
+                        tbodyIDR.appendChild(idrRow);
+                    }
+
+                    count++;
+                }
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                document.getElementById('data-tabel').innerHTML = '<tr><td colspan="6" class="px-6 py-4 text-center text-red-600">Error loading data</td></tr>';
+            }
+        }
+
+        getData();
+
+
+    </script>
+</body>
+
+</html>
